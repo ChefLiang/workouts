@@ -1424,22 +1424,6 @@
     "streak": 1
   },
   {
-    "run_id": 2000055,
-    "name": "户外跑步",
-    "distance": 5010.0,
-    "moving_time": "0:34:57",
-    "type": "Run",
-    "start_date": "2026-11-05 16:55:00",
-    "start_date_local": "2026-11-05 16:55:00",
-    "location_country": null,
-    "summary_polyline": null,
-    "average_heartrate": null,
-    "average_speed": 2.3891,
-    "elevation_gain": null,
-    "source": "Manual",
-    "streak": 55
-  },
-  {
     "run_id": 2000002,
     "name": "20261110户外跑步",
     "distance": 4987.4,
