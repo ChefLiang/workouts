@@ -21,6 +21,14 @@ type GeoFeature = {
 
 // Simple equirectangular projection bounded to China
 const BOUNDS = { minLng: 73, maxLng: 136, minLat: 15, maxLat: 54 }
+// Distinct colors for visited provinces
+const PROVINCE_COLORS = [
+  '#3b82f6', '#ef4444', '#10b981', '#f59e0b', '#8b5cf6',
+  '#ec4899', '#06b6d4', '#84cc16', '#f97316', '#6366f1',
+  '#14b8a6', '#eab308', '#a855f7', '#22c55e', '#f43f5e',
+  '#0ea5e9', '#d946ef', '#65a30d', '#fb923c', '#4f46e5',
+]
+
 
 function project(lng: number, lat: number, w: number, h: number): [number, number] {
   const x = ((lng - BOUNDS.minLng) / (BOUNDS.maxLng - BOUNDS.minLng)) * w
@@ -199,15 +207,17 @@ export function ChinaMap({ activities, filter, onSelectProvince, selectedProvinc
 
             let fill: string
             if (visited) {
+              // Assign a stable color based on province name
+              const colorIdx = Math.abs(name.split('').reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 0)) % PROVINCE_COLORS.length
+              const baseColor = PROVINCE_COLORS[colorIdx]
               if (isSelected) {
-                fill = 'var(--color-accent)'
+                fill = baseColor
               } else if (isHovered) {
-                fill = 'color-mix(in srgb, var(--color-accent) 80%, transparent)'
+                fill = baseColor
               } else if (selectedProvince) {
-                // dim other provinces when one is selected
-                fill = 'color-mix(in srgb, var(--color-accent) 25%, transparent)'
+                fill = baseColor + '40'  // dimmed
               } else {
-                fill = 'color-mix(in srgb, var(--color-accent) 55%, transparent)'
+                fill = baseColor
               }
             } else {
               fill = 'var(--color-border)'
