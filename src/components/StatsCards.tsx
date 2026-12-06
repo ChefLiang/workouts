@@ -257,7 +257,7 @@ export function StatsCards({ activities, allActivities, year, filter, onSelectAc
           <span>{formatHours(yearSeconds)}</span>
         </div>
         <p className={`mt-1.5 text-xs ${yearDiff >= 0 ? 'text-emerald-500' : 'text-red-400'}`}>
-          {yearDiff >= 0 ? '↗' : '↘'} {goal.unit === 'time' ? formatHours(Math.abs(yearDiff)) : `${formatDistance(Math.abs(yearDiff))} km`} {locale === 'zh' ? `vs 去年 ${formatDistance(lastYearDistance)} km` : `vs last year ${formatDistance(lastYearDistance)} km`}
+          {yearDiff >= 0 ? '↗' : '↘'} {goal.unit === 'time' ? formatHours(Math.abs(yearDiff)) : `${formatDistance(Math.abs(yearDiff))} km`}
         </p>
       </div>
 
@@ -291,7 +291,7 @@ export function StatsCards({ activities, allActivities, year, filter, onSelectAc
           <span>{formatHours(monthSeconds)}</span>
         </div>
         <p className={`mt-1.5 text-xs ${monthDiff >= 0 ? 'text-emerald-500' : 'text-red-400'}`}>
-          {monthDiff >= 0 ? '↗' : '↘'} {goal.unit === 'time' ? formatHours(Math.abs(monthDiff)) : `${formatDistance(Math.abs(monthDiff))} km`} {locale === 'zh' ? `vs 上月 ${formatDistance(lastMonthDistance)} km` : `vs last month ${formatDistance(lastMonthDistance)} km`}
+          {monthDiff >= 0 ? '↗' : '↘'} {goal.unit === 'time' ? formatHours(Math.abs(monthDiff)) : `${formatDistance(Math.abs(monthDiff))} km`}
         </p>
       </div>
 
@@ -325,7 +325,7 @@ export function StatsCards({ activities, allActivities, year, filter, onSelectAc
           <span>{formatHours(weekSeconds)}</span>
         </div>
         <p className={`mt-1.5 text-xs ${weekDiff >= 0 ? 'text-emerald-500' : 'text-red-400'}`}>
-          {weekDiff >= 0 ? '↗' : '↘'} {goal.unit === 'time' ? formatHours(Math.abs(weekDiff)) : `${formatDistance(Math.abs(weekDiff))} km`} {locale === 'zh' ? `vs 上周 ${formatDistance(lastWeekDistance)} km` : `vs last week ${formatDistance(lastWeekDistance)} km`}
+          {weekDiff >= 0 ? '↗' : '↘'} {goal.unit === 'time' ? formatHours(Math.abs(weekDiff)) : `${formatDistance(Math.abs(weekDiff))} km`}
         </p>
       </div>
 
