@@ -16,13 +16,13 @@ theme: dark
 
 goals:
   all:
-    yearly: 2500
+    yearly: 1500
     monthly: 120
     weekly: 30
     unit: distance
 
   Run:
-    yearly: 1200
+    yearly: 1500
     monthly: 120
     weekly: 30
     unit: distance
